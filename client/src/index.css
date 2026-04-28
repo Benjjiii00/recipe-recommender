@@ -1,0 +1,42 @@
+// Global CSS - Tailwind and FlavorTown brand styling
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Brand font assignments */
+body {
+  @apply font-dmsans text-text;
+  background-color: #FFFBF5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-syne font-bold;
+}
+
+/* Card styling - reusable component style */
+.card {
+  @apply rounded-2xl shadow-sm border border-amber-200 bg-white;
+}
+
+/* Interactive button - FlavorTown CTA style */
+.btn-primary {
+  @apply px-6 py-2 rounded-lg bg-cta text-white font-semibold hover:bg-red-600 transition;
+}
+
+.btn-secondary {
+  @apply px-6 py-2 rounded-lg bg-accent text-white font-semibold hover:bg-orange-500 transition;
+}
+
+/* Star rating component */
+.stars {
+  @apply flex gap-1 text-2xl text-amber-400 cursor-pointer;
+}
+
+.star {
+  @apply transition hover:scale-110;
+}
+
+/* Smooth transitions */
+* {
+  @apply transition-colors;
+}
