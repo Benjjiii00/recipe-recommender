@@ -1,4 +1,5 @@
 // Main App component - Router and layout
+import { useEffect, useState } from "react";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import { storage } from "./api";
 import Home from "./pages/Home";
@@ -7,11 +8,16 @@ import Login from "./pages/Login";
 import "./index.css";
 
 export default function App() {
-  const user = storage.getUser();
+  const [user, setUser] = useState(storage.getUser());
+
+  useEffect(() => {
+    const syncUser = () => setUser(storage.getUser());
+    window.addEventListener("flavortown-auth-change", syncUser);
+    return () => window.removeEventListener("flavortown-auth-change", syncUser);
+  }, []);
   
   const handleLogout = () => {
     storage.clearAll();
-    window.location.href = "/";
   };
 
   return (

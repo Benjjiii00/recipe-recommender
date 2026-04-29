@@ -1,7 +1,7 @@
 // API client - axios wrapper for backend communication
 import axios from "axios";
 
-const API_URL = "/api"; // Proxied to localhost:5000 by Vite
+const API_URL = import.meta.env.VITE_API_URL || "/api"; // Use env var for production, proxy for dev
 
 // Create axios instance with default config
 const api = axios.create({
@@ -40,10 +40,15 @@ export const reviewsAPI = {
 
 // Storage helpers for auth token
 export const storage = {
-  setToken: (token) => localStorage.setItem("token", token),
+  setToken: (token) => {
+    localStorage.setItem("token", token);
+  },
   getToken: () => localStorage.getItem("token"),
   removeToken: () => localStorage.removeItem("token"),
-  setUser: (user) => localStorage.setItem("user", JSON.stringify(user)),
+  setUser: (user) => {
+    localStorage.setItem("user", JSON.stringify(user));
+    window.dispatchEvent(new Event("flavortown-auth-change"));
+  },
   getUser: () => {
     const user = localStorage.getItem("user");
     return user ? JSON.parse(user) : null;
@@ -51,6 +56,7 @@ export const storage = {
   clearAll: () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+    window.dispatchEvent(new Event("flavortown-auth-change"));
   },
 };
 
