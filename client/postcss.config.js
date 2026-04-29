@@ -1,5 +1,5 @@
 // PostCSS configuration - processes Tailwind CSS
-module.exports = {
+export default {
   plugins: {
     tailwindcss: {},
     autoprefixer: {},
